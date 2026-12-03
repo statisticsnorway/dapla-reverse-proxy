@@ -1,0 +1,22 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: kuben-dapla-reverse-proxy
+  title: Dapla Reverse Proxy
+  description: |
+    IP-allowlisted reverse proxy exposing Dapla API on a public ingress
+  links:
+    - title: Public endpoint
+      url: https://dapla-api.ssb.no/
+  tags:
+    - go
+  annotations:
+    github.com/project-slug: statisticsnorway/dapla-reverse-proxy
+spec:
+  type: service
+  owner: dapla-skyinfra-developers
+  lifecycle: production
+  system: kuben
+  dependsOn:
+    - system:nais
+    - component:dapla-api
